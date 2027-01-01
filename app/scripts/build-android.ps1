@@ -9,8 +9,9 @@ $env:ANDROID_HOME = $sdk
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 $env:CI = "1"
 
-$keystore = Join-Path $root "anahtar\mirtv.keystore"
-if (-not (Test-Path $keystore)) { throw "Imza anahtari yok: $keystore" }
+# Derleme dakikalar surdugu icin imza anahtari bastan denetlenir.
+$lineage = Join-Path $root "anahtar\miracos.lineage"
+if (-not (Test-Path $lineage)) { throw "Imza anahtari yok: once scripts\anahtar-olustur.ps1 calistir" }
 
 # android ve ios yalnizca en ustte atlanir: modules\*\android ve ios yerel kaynak kodudur.
 robocopy $app $work /MIR /XD node_modules dist .expo "$app\android" "$app\ios" /NFL /NDL /NJH /NJS /NP | Out-Null
@@ -38,9 +39,5 @@ $version = (Get-Content (Join-Path $app "app.json") -Raw | ConvertFrom-Json).exp
 $dist = Join-Path $root "dist"
 New-Item -ItemType Directory -Force $dist | Out-Null
 $out = Join-Path $dist "mir-tv-$version.apk"
-$tools = Join-Path $sdk "build-tools\36.0.0"
-& "$tools\apksigner.bat" sign --ks $keystore --ks-pass pass:android --key-pass pass:android `
-    --ks-key-alias debug --out $out (Join-Path $work "android\app\build\outputs\apk\release\app-release.apk")
-if ($LASTEXITCODE -ne 0) { throw "imzalama basarisiz" }
-Remove-Item "$out.idsig" -ErrorAction SilentlyContinue
+& (Join-Path $PSScriptRoot "sign-android.ps1") -Apk (Join-Path $work "android\app\build\outputs\apk\release\app-release.apk") -Out $out
 "OK: $out"

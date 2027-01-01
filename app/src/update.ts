@@ -1,6 +1,6 @@
 // Güncelleme sistemi: GitHub'daki release'lerde bu platform için daha yeni sürüm arar.
 // Etiketler "android-v1.2.3" ve "ios-v1.2.3" biçimindedir.
-import { Linking, Platform } from 'react-native';
+import { Alert, Linking, Platform } from 'react-native';
 
 import app from '../app.json';
 import Mirtv from '../modules/mirtv';
@@ -8,6 +8,18 @@ import Mirtv from '../modules/mirtv';
 const REPO = 'MiracSoftware/mir-tv';
 
 export const VERSION: string = app.expo.version;
+
+/** SideStore'un yeni sürümleri okuduğu kaynak; iOS derlemesi her sürümde yeniler. */
+const SOURCE = `https://github.com/${REPO}/releases/download/source/altstore.json`;
+const SIDESTORE = 'sidestore://';
+
+const noSideStore = () =>
+  Alert.alert('SideStore kurulu değil', 'Önce sidestore.io adresinden SideStore\'u kurman gerekiyor.');
+
+export async function addSource() {
+  if (!(await Linking.canOpenURL(SIDESTORE))) return noSideStore();
+  await Linking.openURL(SIDESTORE + 'source?url=' + encodeURIComponent(SOURCE));
+}
 
 export type Update = { version: string; page: string; file: string | null };
 
@@ -42,9 +54,13 @@ export async function findUpdate(): Promise<Update | null> {
 
 /**
  * Android: yeni APK'yı indirir ve kurulum ekranını açar.
- * iOS kendini kuramaz; release sayfası açılır.
+ * iOS kendini kuramaz: SideStore kuruluysa IPA ona gönderilir, değilse release sayfası açılır.
  */
 export async function installUpdate(update: Update, progress: (percent: number) => void) {
+  if (Platform.OS === 'ios' && update.file && (await Linking.canOpenURL(SIDESTORE))) {
+    await Linking.openURL(SIDESTORE + 'install?url=' + encodeURIComponent(update.file));
+    return;
+  }
   if (Platform.OS !== 'android' || !update.file) {
     await Linking.openURL(update.page);
     return;

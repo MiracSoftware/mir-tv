@@ -1,8 +1,8 @@
-Mir TV'nin React Native ile yazılan ilk Android sürümü.
+Yeni, sade arayüz ve film kataloğu.
 
-- 31 yasal ücretsiz film: izle ya da indir
-- Doygunluk, kontrast ve parlaklık ayarı, hız ve kalite seçimi
-- Telefondaki videolar, İzlemeye devam et ve Listem
-- Uygulama içi güncelleme
+- Üç sekme (İzle, Keşfet, Kitaplık); alttaki hap menüde parmağını kaydırarak sekme değiştirebilirsin
+- Keşfet: TMDB kataloğu, arama, fragman ve Türkiye'de yasal olarak nerede izlendiği (kendi TMDB anahtarınla)
+- Ücretsiz filmlerde Tümü / HD / 4K / Dublaj süzgeci
+- Yeni Android imza anahtarı; 1.0.0'ın üstüne kurulur
 
 **Kurulum:** APK'yı indirip aç. Android 11 ve üstü, 64 bit ARM telefonlar içindir.

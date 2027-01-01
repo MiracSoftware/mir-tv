@@ -9,15 +9,26 @@ export type Film = {
   license: string;
   about: string;
   sources: string[];
+  /** En geniş sürümün genişliği; HD ve 4K süzgeçleri bunu kullanır. */
+  width: number;
 };
 
 export type Quality = { label: string; url: string; width: number; size: number };
+
+// archive.org'daki en geniş mp4 sürümü (1 Ocak 2027'de okundu).
+const WIDTHS: Record<string, number> = {
+  sintel: 2048, steel: 1920, charge: 3840, sprite: 1920, spring: 1920, coffee: 1280, wing: 1920,
+  agent: 1920, glass: 1920, llama1: 1920, llama2: 1920, llama3: 1920, bunny: 1920, cosmos: 1920,
+  elephants: 640, sita: 1920, rip: 1920, steal: 640, camera: 640, nanook: 640, moon: 640,
+  voyage: 640, train: 640, gertie: 640, caligari: 320, badluck: 1440, nosferatu: 640,
+  blossoms: 512, laugh: 853, faust: 768, earth: 725,
+};
 
 function film(
   id: string, title: string, category: Category, year: number, minutes: number,
   license: string, about: string, sources: string[],
 ): Film {
-  return { id, title, category, year, minutes, license, about, sources };
+  return { id, title, category, year, minutes, license, about, sources, width: WIDTHS[id] ?? 0 };
 }
 
 // Klasiklerde yalnızca başlıca yaratıcıları 1956'da ya da daha önce ölmüş filmler var.

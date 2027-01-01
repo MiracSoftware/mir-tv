@@ -53,3 +53,14 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" ../dist/*.ipa \
             --title "iOS v${GITHUB_REF_NAME#ios-v}" --notes-file ../notes/ios.md --latest=false
+      - name: SideStore kaynağını yenile
+        if: startsWith(github.ref, 'refs/tags/ios-v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APP=$(ls -d ios/build/Build/Products/Release-iphoneos/*.app)
+          plutil -convert json -o ../dist/info.json "$APP/Info.plist"
+          node scripts/altstore.js ../dist/info.json ../dist/*.ipa "$GITHUB_REF_NAME" > ../dist/altstore.json
+          gh release view source > /dev/null 2>&1 || gh release create source --title "iOS güncelleme kaynağı (SideStore)" \
+            --notes "SideStore/AltStore kaynağı; elle indirmen gerekmez." --latest=false
+          gh release upload source ../dist/altstore.json --clobber

@@ -1,21 +1,23 @@
-// Film sayfası: bilgiler, kalite seçimi, oynat, indir ve listeye ekle.
+// Ücretsiz filmin sayfası: kalite seçimi, oynat, indir ve listeye ekle.
 import { Image } from 'expo-image';
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 
-import { DownloadState, downloadState, removeDownload, startDownload } from './downloads';
-import { cover, details, Film, filmKey, qualities, Quality } from './films';
-import { play, Saved, toggleList } from './store';
-import { colors, Pill } from './ui';
+import { DownloadState, downloadState, removeDownload, startDownload } from '../downloads';
+import { cover, details, Film, filmKey, qualities, Quality } from '../films';
+import { Sheet } from '../kit/common';
+import { ActionButton, Segmented } from '../kit/controls';
+import { play, Saved, toggleList } from '../store';
+import { colors, type } from '../theme';
 
 const sizeText = (bytes: number) =>
   bytes >= 1e9 ? (bytes / 1e9).toFixed(1) + ' GB' : Math.floor(bytes / 1e6) + ' MB';
 
-export function FilmScreen(props: {
+export function FilmSheet(props: {
   film: Film;
   saved: Saved;
   onSaved: (saved: Saved) => void;
-  onBack: () => void;
+  onClose: () => void;
 }) {
   const { film, saved, onSaved } = props;
   const [found, setFound] = useState<Quality[] | null>(null);
@@ -84,65 +86,63 @@ export function FilmScreen(props: {
   };
 
   const playLabel = ready
-    ? '▶ Oynat (indirilen)'
+    ? 'Oynat'
     : found === null
-      ? 'Kalite seçenekleri yükleniyor…'
+      ? 'Yükleniyor…'
       : found.length
-        ? '▶ Oynat'
-        : 'Bağlanılamadı. Tekrar dene';
+        ? 'Oynat'
+        : 'Bağlanılamadı · Tekrar dene';
   const downloadLabel = !download
-    ? '⬇ İndir'
+    ? 'İndir'
     : download.done
-      ? '✓ İndirildi · Sil'
+      ? 'İndirildi · Sil'
       : download.failed
         ? 'İndirilemedi · Tekrar dene'
         : `İndiriliyor %${download.percent} · İptal`;
   const listed = saved.list.some((item) => item.key === filmKey(film));
 
   return (
-    <ScrollView contentContainerStyle={styles.page}>
-      <Pill label="‹ Geri" onPress={props.onBack} style={styles.back} />
-      <Image source={cover(film)} style={styles.cover} contentFit="contain" />
-      <Text style={styles.title}>{film.title}</Text>
-      <Text style={styles.details}>{details(film)}</Text>
-      <Text style={styles.about}>{film.about}</Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        {found?.map((q, i) => (
-          <Pill
-            key={q.label}
-            label={q.label + ' · ' + sizeText(q.size)}
-            selected={i === selected}
-            onPress={() => setSelected(i)}
-            style={styles.chip}
-          />
-        ))}
-      </ScrollView>
-      <View style={styles.buttons}>
-        <Pill label={playLabel} selected onPress={start} />
-        <Pill label={downloadLabel} onPress={onDownload} />
-        <Pill
-          label={listed ? '★ Listemde' : '☆ Listeme ekle'}
+    <Sheet onClose={props.onClose}>
+      <View style={styles.body}>
+        <Image source={cover(film)} style={styles.cover} contentFit="contain" />
+        <View style={styles.titles}>
+          <Text style={[type.title, styles.center]}>{film.title}</Text>
+          <Text style={type.note}>{details(film)}</Text>
+        </View>
+        <ActionButton primary wide label={playLabel} onPress={start} />
+        {!!found?.length && (
+          <View style={styles.quality}>
+            <Segmented
+              options={found.map((q) => ({ id: q.label, label: q.label }))}
+              value={found[selected].label}
+              onChange={(label) => setSelected(found.findIndex((q) => q.label === label))}
+            />
+            <Text style={[type.note, styles.center]}>{sizeText(found[selected].size)}</Text>
+          </View>
+        )}
+        <ActionButton wide label={downloadLabel} onPress={onDownload} />
+        <ActionButton
+          wide
+          label={listed ? 'Listemden çıkar' : 'Listeme ekle'}
           onPress={() => onSaved(toggleList({ key: filmKey(film), name: film.title, permille: 0 }))}
         />
+        <Text style={type.body}>{film.about}</Text>
+        <Text style={styles.source}>
+          Kaynak: Internet Archive (archive.org)
+          {film.category === 'Animasyon' && film.license.startsWith('CC BY')
+            ? '\nYapımcıya atıf: ' + film.license + ' lisansı (Blender filmleri © Blender Foundation)'
+            : ''}
+        </Text>
       </View>
-      <Text style={styles.source}>
-        Kaynak: Internet Archive (archive.org)
-        {film.category === 'Animasyon' && film.license.startsWith('CC BY')
-          ? '\nYapımcıya atıf: ' + film.license + ' lisansı (Blender filmleri © Blender Foundation)'
-          : ''}
-      </Text>
-    </ScrollView>
+    </Sheet>
   );
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 18, paddingBottom: 32 },
-  back: { alignSelf: 'flex-start', marginBottom: 10 },
-  cover: { width: '100%', height: 220 },
-  title: { color: colors.ink, fontSize: 30, fontWeight: 'bold', textAlign: 'center', marginTop: 14 },
-  details: { color: colors.mute, fontSize: 13, textAlign: 'center', marginTop: 4 },
-  about: { color: colors.ink, fontSize: 15, lineHeight: 21, marginVertical: 14 },
-  chip: { marginRight: 8 },
-  buttons: { gap: 12, marginTop: 12 },
-  source: { color: colors.mute, fontSize: 12, marginTop: 14, lineHeight: 18 },
+  body: { gap: 14 },
+  cover: { width: '100%', aspectRatio: 16 / 10, borderRadius: 14, backgroundColor: colors.surface },
+  titles: { alignItems: 'center', gap: 2 },
+  center: { textAlign: 'center' },
+  quality: { gap: 6 },
+  source: { ...type.note, fontSize: 12 },
 });

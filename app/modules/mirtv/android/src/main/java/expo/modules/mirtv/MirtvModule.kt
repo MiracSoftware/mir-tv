@@ -31,6 +31,13 @@ class MirtvModule : Module() {
   override fun definition() = ModuleDefinition {
     Name("Mirtv")
 
+    // Yüzen, sürüklenebilen alt menü.
+    View(PillTabBarView::class) {
+      Events("onSelect")
+      Prop("items") { view: PillTabBarView, items: List<String> -> view.setItems(items) }
+      Prop("selected") { view: PillTabBarView, index: Int -> view.select(index) }
+    }
+
     // Sistem çubuklarının ve çentiğin kapladığı kenarlar.
     AsyncFunction("insets") {
       val density = context.resources.displayMetrics.density
