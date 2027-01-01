@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mir TV – arayüz taslağı</title>
+<style>
+  :root{--bg:#000;--card:#121214;--card2:#1c1c20;--ink:#f2f0ea;--mute:#9b988f;--accent:#ffb23e;--on:#231500}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#2a2a2e;color:var(--ink);font-family:"Segoe UI",Roboto,system-ui,sans-serif;padding:24px}
+  h1{font-size:20px;margin-bottom:4px}
+  .lead{color:#c9c6bd;font-size:13px;margin-bottom:20px}
+  .board{display:flex;flex-wrap:wrap;gap:28px}
+  figure figcaption{font-size:13px;color:#d8d5cc;margin-bottom:8px;font-weight:600}
+  .phone{width:340px;height:720px;background:var(--bg);border-radius:36px;border:6px solid #0d0d0f;overflow:hidden;display:flex;flex-direction:column}
+  .body{flex:1;overflow-y:auto;padding:18px 16px;scrollbar-width:none}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .logo{font-size:22px;font-weight:800;letter-spacing:-.5px}.logo b{color:var(--accent)}
+  .icons{display:flex;gap:10px;align-items:center}
+  .dot{width:34px;height:34px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:14px}
+  h2{font-size:15px;margin:16px 0 10px;display:flex;justify-content:space-between}
+  h2 span{color:var(--mute);font-weight:400}
+  .row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
+  .poster{flex:0 0 96px}
+  .art{height:140px;border-radius:14px;display:flex;align-items:flex-end;padding:8px;font-size:12px;font-weight:700;line-height:1.15;text-shadow:0 1px 6px #000c}
+  .wide{flex:0 0 220px}.wide .art{height:124px;font-size:15px;position:relative}
+  .meta{font-size:11px;color:var(--mute);padding:5px 2px}
+  .bar{height:3px;background:#ffffff33;border-radius:2px;margin:6px 2px 0}.bar i{display:block;height:100%;background:var(--accent);border-radius:2px}
+  nav{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);padding:8px 4px 12px;font-size:11px;text-align:center;color:var(--mute)}
+  nav div span{display:block;width:52px;margin:0 auto 4px;padding:3px 0;border-radius:20px;font-size:15px}
+  nav .sel{color:var(--ink)}nav .sel span{background:var(--accent);color:var(--on)}
+  .chips{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .chip{border:1px solid #444;border-radius:10px;padding:6px 11px;font-size:12px}
+  .chip.sel{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+  .btn{display:block;width:100%;border:0;border-radius:28px;padding:13px;font:600 14px inherit;font-family:inherit;margin-top:10px;background:var(--card2);color:var(--ink)}
+  .btn.primary{background:var(--accent);color:var(--on)}
+  .hero{height:230px;margin:-18px -16px 14px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px}
+  .title{font-size:30px;font-weight:800;text-align:center;letter-spacing:-.5px}
+  .sub{text-align:center;color:var(--mute);font-size:12px;margin:4px 0 10px}
+  p{font-size:13px;line-height:1.5;color:#cfccc3}
+  .actions{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:11px;color:var(--mute);margin-top:18px}
+  .actions b{display:block;font-size:20px;color:var(--ink);font-weight:400}
+  .scene{display:block;width:100%;border-radius:14px;background:#000}
+  .ctl{margin-top:12px}
+  .ctl label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px}
+  .ctl output{color:var(--accent)}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .list{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+  .list .art{flex:0 0 110px;height:64px;border-radius:10px}
+  .list div+div{font-size:13px}.list small{display:block;color:var(--mute);font-size:11px;margin-top:3px}
+</style>
+</head>
+<body>
+<h1>Mir TV – arayüz taslağı</h1>
+<div class="lead">Örnek filmler açık lisanslı ya da eski klasiklerdir; afişler yer tutucudur. 5. ekrandaki kaydırıcıları deneyebilirsin.</div>
+<div class="board">
+
+<figure><figcaption>1 · Ana ekran</figcaption><div class="phone"><div class="body">
+  <header><div class="logo">Mir<b>TV</b></div><div class="icons"><div class="dot">🔍</div><div class="dot">M</div></div></header>
+  <h2>İzlemeye devam et</h2>
+  <div class="row">
+    <div class="wide"><div class="art" data-h="205">Sintel</div><div class="bar"><i style="width:62%"></i></div><div class="meta">Ücretsiz · 15 dk</div></div>
+    <div class="wide"><div class="art" data-h="20">Tatil videosu</div><div class="bar"><i style="width:30%"></i></div><div class="meta">Telefonum</div></div>
+  </div>
+  <h2>Ücretsiz filmler <span>›</span></h2>
+  <div class="row" data-films="Big Buck Bunny|Tears of Steel|Nosferatu|The General"></div>
+  <h2>Telefonumdakiler <span>›</span></h2>
+  <div class="row" data-films="Düğün 4K|Konser|Drone çekimi|Kamp"></div>
+</div><nav><div class="sel"><span>⌂</span>Ana ekran</div><div><span>✦</span>Keşfet</div><div><span>▶</span>Kitaplık</div><div><span>🔖</span>Listem</div></nav></div></figure>
+
+<figure><figcaption>2 · Keşfet (mağaza yerine)</figcaption><div class="phone"><div class="body">
+  <header><div class="logo">Keşfet</div><div class="icons"><div class="dot">🔍</div></div></header>
+  <div class="chips"><div class="chip sel">Vizyondakiler</div><div class="chip">Popüler</div><div class="chip">Türk filmleri</div></div>
+  <div class="art" data-h="340" style="height:300px;justify-content:center;font-size:28px">Öne çıkan film</div>
+  <div class="meta">Bilim kurgu · 2026 · ★ 7.8</div>
+  <button class="btn primary">Google TV'de kirala / satın al</button>
+  <h2>Yeni eklenenler <span>›</span></h2>
+  <div class="row" data-films="Film A|Film B|Film C|Film D"></div>
+</div><nav><div><span>⌂</span>Ana ekran</div><div class="sel"><span>✦</span>Keşfet</div><div><span>▶</span>Kitaplık</div><div><span>🔖</span>Listem</div></nav></div></figure>
+
+<figure><figcaption>3 · Film sayfası</figcaption><div class="phone"><div class="body">
+  <div class="hero" data-h="205"><button class="btn" style="width:auto;padding:9px 20px">▷ Fragman</button></div>
+  <div class="title">Sintel</div>
+  <div class="sub">★ 7.4 · 2010 · 15 dk · Açık lisans</div>
+  <p>Genç bir kadın, kaybettiği yavru ejderhayı bulmak için uzun ve tehlikeli bir yolculuğa çıkar.</p>
+  <button class="btn primary">▶ Oynat</button>
+  <button class="btn">⭳ İndir</button>
+  <div class="actions"><div><b>🔖</b>Listeme ekle</div><div><b>○</b>İzledim</div><div><b>👍</b>Beğendim</div></div>
+</div></div></figure>
+
+<figure><figcaption>4 · Kitaplık</figcaption><div class="phone"><div class="body">
+  <header><div class="logo">Kitaplık</div><div class="icons"><div class="dot">＋</div></div></header>
+  <div class="chips"><div class="chip sel">Telefonum</div><div class="chip">İndirilenler</div><div class="chip">4K / HDR</div></div>
+  <div class="list"><div class="art" data-h="20"></div><div>Tatil videosu<small>12 dk · 4K · 1,8 GB</small></div></div>
+  <div class="list"><div class="art" data-h="280"></div><div>Konser<small>48 dk · 1080p · 2,3 GB</small></div></div>
+  <div class="list"><div class="art" data-h="140"></div><div>Drone çekimi<small>6 dk · 4K HDR · 900 MB</small></div></div>
+  <div class="list"><div class="art" data-h="205"></div><div>Sintel (indirildi)<small>15 dk · 1080p · 650 MB</small></div></div>
+</div><nav><div><span>⌂</span>Ana ekran</div><div><span>✦</span>Keşfet</div><div class="sel"><span>▶</span>Kitaplık</div><div><span>🔖</span>Listem</div></nav></div></figure>
+
+<figure><figcaption>5 · Oynatıcı ve görüntü ayarı (deneyebilirsin)</figcaption><div class="phone"><div class="body">
+  <header><div class="logo">Görüntü</div><div class="icons"><div class="dot">✕</div></div></header>
+  <svg class="scene" id="scene" viewBox="0 0 320 180" role="img" aria-label="Örnek film karesi">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a67"/><stop offset=".6" stop-color="#b5657a"/><stop offset="1" stop-color="#e8a05c"/></linearGradient></defs>
+    <rect width="320" height="180" fill="url(#sky)"/><circle cx="220" cy="96" r="24" fill="#ffe0a3"/>
+    <path d="M0 130 60 76 110 120 170 84 250 135 320 100V180H0Z" fill="#3d4a5c"/>
+    <path d="M0 150 80 118 160 152 240 126 320 150V180H0Z" fill="#2f5a45"/><rect y="164" width="320" height="16" fill="#000"/>
+  </svg>
+  <div class="chips" style="margin-top:12px"><div class="chip sel" data-p="100,100,100">Orijinal</div><div class="chip" data-p="135,112,104">Sinema</div><div class="chip" data-p="165,118,110">Canlı</div></div>
+  <div class="ctl"><label>Doygunluk <output></output></label><input type="range" min="50" max="200" value="100" data-f="saturate"></div>
+  <div class="ctl"><label>Kontrast <output></output></label><input type="range" min="80" max="150" value="100" data-f="contrast"></div>
+  <div class="ctl"><label>Parlaklık <output></output></label><input type="range" min="80" max="140" value="100" data-f="brightness"></div>
+  <button class="btn primary" id="compare">Basılı tut: orijinali gör</button>
+</div></div></figure>
+</div>
+<script>
+  const art = h => `radial-gradient(120% 80% at 70% 20%, hsl(${h} 70% 55%), transparent 70%), linear-gradient(160deg, hsl(${h} 45% 30%), hsl(${h+40} 55% 8%))`;
+  document.querySelectorAll('[data-films]').forEach(row => {
+    row.innerHTML = row.dataset.films.split('|').map((t, i) =>
+      `<div class="poster"><div class="art" data-h="${(t.length * 47 + i * 83) % 360}">${t}</div></div>`).join('');
+  });
+  document.querySelectorAll('[data-h]').forEach(e => e.style.background = art(+e.dataset.h));
+
+  const scene = document.getElementById('scene');
+  const ranges = [...document.querySelectorAll('input[data-f]')];
+  const chips = [...document.querySelectorAll('[data-p]')];
+  function apply() {
+    scene.style.filter = ranges.map(r => `${r.dataset.f}(${r.value}%)`).join(' ');
+    ranges.forEach(r => r.previousElementSibling.querySelector('output').textContent = r.value + '%');
+  }
+  ranges.forEach(r => r.oninput = () => { chips.forEach(c => c.classList.remove('sel')); apply(); });
+  chips.forEach(c => c.onclick = () => {
+    c.dataset.p.split(',').forEach((v, i) => ranges[i].value = v);
+    chips.forEach(x => x.classList.toggle('sel', x === c));
+    apply();
+  });
+  const compare = document.getElementById('compare');
+  compare.onpointerdown = () => scene.style.filter = 'none';
+  compare.onpointerup = compare.onpointerleave = apply;
+  apply();
+</script>
+</body>
+</html>

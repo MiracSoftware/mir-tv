@@ -1,0 +1,20 @@
+# İmza anahtarları asla repoya girmez
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+anahtar/
+
+# Derleme çıktıları
+build/
+dist/
+node_modules/
+.expo/
+app/android/
+app/ios/
+*.apk
+*.ipa
+
+# Yayınlanmayan deneme
+hdr-overlay/
+.claude/
