@@ -5,4 +5,4 @@ Mir TV'nin React Native ile yazılan ilk Android sürümü.
 - Telefondaki videolar, İzlemeye devam et ve Listem
 - Uygulama içi güncelleme
 
-**Kurulum:** APK'yı indirip aç. Android 15 ve üstü, 64 bit ARM telefonlar içindir.
+**Kurulum:** APK'yı indirip aç. Android 11 ve üstü, 64 bit ARM telefonlar içindir.

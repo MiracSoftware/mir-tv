@@ -15,6 +15,19 @@ public class MirtvModule: Module {
   public func definition() -> ModuleDefinition {
     Name("Mirtv")
 
+    // Çentiğin ve alt çubuğun kapladığı kenarlar.
+    AsyncFunction("insets") { () -> [String: Double] in
+      let window = UIApplication.shared.connectedScenes
+        .compactMap { $0 as? UIWindowScene }
+        .flatMap { $0.windows }
+        .first { $0.isKeyWindow }
+      let insets = window?.safeAreaInsets ?? .zero
+      return [
+        "top": Double(insets.top), "bottom": Double(insets.bottom),
+        "left": Double(insets.left), "right": Double(insets.right),
+      ]
+    }.runOnQueue(.main)
+
     // Oynatıcı kapanınca sonuçlanır.
     AsyncFunction("play") { (options: PlayOptions, promise: Promise) in
       guard let url = URL(string: options.uri),

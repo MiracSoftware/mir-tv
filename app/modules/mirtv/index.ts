@@ -17,7 +17,10 @@ export type NativeDownloadState = {
   uri: string | null;
 };
 
+export type Insets = { top: number; bottom: number; left: number; right: number };
+
 type MirtvModule = {
+  insets(): Promise<Insets>;
   play(options: PlayOptions): Promise<void>;
   takeProgress(): string | null;
   // Yalnızca Android:

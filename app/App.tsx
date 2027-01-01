@@ -13,10 +13,11 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
 } from 'react-native';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
+import Mirtv, { Insets } from './modules/mirtv';
 import { downloadState } from './src/downloads';
 import { cover, details, Film, filmByKey, filmKey, FILMS } from './src/films';
 import { FilmScreen } from './src/FilmScreen';
@@ -42,14 +43,33 @@ function describe(v: Video) {
   return length + ' · ' + (is4k(v) ? '4K' : Math.min(v.width, v.height) + 'p');
 }
 
+/** Kenar boşlukları; ekran döndükçe yeniden ölçülür. */
+function useInsets() {
+  const { width, height } = useWindowDimensions();
+  const [insets, setInsets] = useState<Insets>({ top: 0, bottom: 0, left: 0, right: 0 });
+  useEffect(() => {
+    const read = () => Mirtv.insets().then(setInsets);
+    read();
+    // İlk açılışta pencere ölçüleri biraz geç gelebilir.
+    const later = setTimeout(read, 500);
+    return () => clearTimeout(later);
+  }, [width, height]);
+  return insets;
+}
+
 export default function App() {
+  const insets = useInsets();
+  const padding = {
+    paddingTop: insets.top,
+    paddingBottom: insets.bottom,
+    paddingLeft: insets.left,
+    paddingRight: insets.right,
+  };
   return (
-    <SafeAreaProvider>
+    <View style={[styles.screen, padding]}>
       <StatusBar style="light" />
-      <SafeAreaView style={styles.screen}>
-        <Main />
-      </SafeAreaView>
-    </SafeAreaProvider>
+      <Main />
+    </View>
   );
 }
 

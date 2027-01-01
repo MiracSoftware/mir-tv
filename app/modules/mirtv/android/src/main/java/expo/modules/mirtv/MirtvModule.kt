@@ -3,6 +3,7 @@ package expo.modules.mirtv
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.view.WindowInsets
 import expo.modules.kotlin.Promise
 import expo.modules.kotlin.exception.Exceptions
 import expo.modules.kotlin.modules.Module
@@ -29,6 +30,19 @@ class MirtvModule : Module() {
 
   override fun definition() = ModuleDefinition {
     Name("Mirtv")
+
+    // Sistem çubuklarının ve çentiğin kapladığı kenarlar.
+    AsyncFunction("insets") {
+      val density = context.resources.displayMetrics.density
+      val insets = appContext.currentActivity?.window?.decorView?.rootWindowInsets
+        ?.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+      mapOf(
+        "top" to (insets?.top ?: 0) / density,
+        "bottom" to (insets?.bottom ?: 0) / density,
+        "left" to (insets?.left ?: 0) / density,
+        "right" to (insets?.right ?: 0) / density
+      )
+    }
 
     // Oynatıcı kapanınca sonuçlanır.
     AsyncFunction("play") { options: PlayOptions, promise: Promise ->

@@ -12,7 +12,8 @@ $env:CI = "1"
 $keystore = Join-Path $root "anahtar\mirtv.keystore"
 if (-not (Test-Path $keystore)) { throw "Imza anahtari yok: $keystore" }
 
-robocopy $app $work /MIR /XD node_modules android ios dist .expo /NFL /NDL /NJH /NJS /NP | Out-Null
+# android ve ios yalnizca en ustte atlanir: modules\*\android ve ios yerel kaynak kodudur.
+robocopy $app $work /MIR /XD node_modules dist .expo "$app\android" "$app\ios" /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "kopyalama basarisiz ($LASTEXITCODE)" }
 
 Push-Location $work
@@ -24,7 +25,9 @@ try {
     npx expo prebuild --platform android --clean --no-install
     if ($LASTEXITCODE -ne 0) { throw "prebuild basarisiz" }
     Set-Location android
-    .\gradlew.bat assembleRelease --console=plain -PreactNativeArchitectures=arm64-v8a
+    # Arka planda kalan daemon cikti dosyasini kilitli tutmasin diye --no-daemon.
+    # Tirnaklar sart: PowerShell noktali -P parametresini ikiye boluyor.
+    .\gradlew.bat assembleRelease --no-daemon --console=plain '-PreactNativeArchitectures=arm64-v8a' '-Pandroid.minSdkVersion=30'
     if ($LASTEXITCODE -ne 0) { throw "gradle basarisiz" }
 } finally {
     Pop-Location
