@@ -1,4 +1,4 @@
-package com.mirtv;
+package expo.modules.mirtv;
 
 import android.content.Context;
 import android.content.res.ColorStateList;

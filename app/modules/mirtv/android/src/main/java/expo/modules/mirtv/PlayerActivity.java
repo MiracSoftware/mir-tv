@@ -1,4 +1,4 @@
-package com.mirtv;
+package expo.modules.mirtv;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -35,6 +35,9 @@ import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Locale;
@@ -82,6 +85,7 @@ public class PlayerActivity extends Activity {
     private int quality;
     /** Kalite değişince kalınan yer; yoksa -1. */
     private int resumeMs = -1;
+    private int startPermille;
     private float speed = 1f;
     private TextView speedButton;
     private TextView qualityButton;
@@ -113,9 +117,10 @@ public class PlayerActivity extends Activity {
         urls = getIntent().getStringArrayListExtra("urls");
         labels = getIntent().getStringArrayListExtra("labels");
         quality = getIntent().getIntExtra("quality", 0);
-        // Film anahtarı hem internetten hem indirilen dosyadan oynatırken aynı kalır.
-        String filmKey = getIntent().getStringExtra("key");
-        key = filmKey != null && Films.byKey(filmKey) != null ? filmKey : uri.toString();
+        // Anahtar kalite değişse de, indirilen dosyadan oynatılsa da aynı kalır.
+        String given = getIntent().getStringExtra("key");
+        key = given != null ? given : uri.toString();
+        startPermille = getIntent().getIntExtra("startPermille", 0);
         readInfo();
         buildViews();
         openPlayer();
@@ -123,14 +128,13 @@ public class PlayerActivity extends Activity {
     }
 
     private void readInfo() {
+        String title = getIntent().getStringExtra("title");
+        if (title != null) name = title;
         // İnternetteki filmler SDR; bilgileri ağdan okumaya gerek yok.
-        if (urls != null) {
-            name = getIntent().getStringExtra("title");
-            return;
-        }
+        if (urls != null) return;
         try (Cursor c = getContentResolver().query(uri,
                 new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
-            if (c != null && c.moveToFirst()) name = c.getString(0);
+            if (title == null && c != null && c.moveToFirst()) name = c.getString(0);
         } catch (RuntimeException e) {
             Log.w(TAG, "ad okunamadı", e);
         }
@@ -376,13 +380,13 @@ public class PlayerActivity extends Activity {
         player.setOnPreparedListener(p -> {
             prepared = true;
             status.setVisibility(View.GONE);
-            int progress = Store.progress(this, key);
             if (resumeMs >= 0) {
                 p.seekTo(resumeMs, MediaPlayer.SEEK_CLOSEST);
                 resumeMs = -1;
-            } else if (progress > 0) {
-                p.seekTo((long) p.getDuration() * progress / 1000, MediaPlayer.SEEK_CLOSEST);
+            } else if (startPermille > 0) {
+                p.seekTo((long) p.getDuration() * startPermille / 1000, MediaPlayer.SEEK_CLOSEST);
             }
+            startPermille = 0;
             if (playWhenReady) startPlayback();
             handler.removeCallbacks(tick);
             handler.post(tick);
@@ -479,14 +483,6 @@ public class PlayerActivity extends Activity {
         }
     }
 
-    /** "Devam et" yalnızca sonradan da açabileceğimiz videolar için kaydedilir. */
-    private boolean canReopen() {
-        if (urls != null || Films.byKey(key) != null) return true;
-        boolean library = "media".equals(uri.getAuthority()) && Media.hasAccess(this);
-        return library || getContentResolver().getPersistedUriPermissions().stream()
-                .anyMatch(p -> p.getUri().equals(uri));
-    }
-
     /** Videoyu en-boy oranını koruyarak ekrana sığdırır. */
     private void fitVideo() {
         if (videoWidth == 0 || videoHeight == 0 || root.getWidth() == 0) return;
@@ -542,12 +538,23 @@ public class PlayerActivity extends Activity {
                 playButton.setText("▶");
             }
             int total = player.getDuration();
-            if (total > 0 && canReopen()) {
-                Store.saveProgress(this, key, name,
-                        (int) ((long) player.getCurrentPosition() * 1000 / total));
+            if (total > 0) {
+                saveProgress((int) ((long) player.getCurrentPosition() * 1000 / total));
             }
         }
         playWhenReady = false;
+    }
+
+    /** Kalınan yer buraya bırakılır; uygulama tarafı alıp kaydeder. */
+    private void saveProgress(int permille) {
+        try {
+            String value = new JSONObject()
+                    .put("key", key).put("name", name).put("permille", permille).toString();
+            getSharedPreferences("mirtv_player", MODE_PRIVATE).edit()
+                    .putString("pending", value).apply();
+        } catch (JSONException e) {
+            Log.w(TAG, "kayıt yazılamadı", e);
+        }
     }
 
     @Override

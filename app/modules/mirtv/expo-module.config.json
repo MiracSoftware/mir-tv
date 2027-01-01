@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["MirtvModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.mirtv.MirtvModule"]
+  }
+}
